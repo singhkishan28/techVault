@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevVault — The Ultimate Free Tech Learning Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Bricolage+Grotesque:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080b14;
+    --surface: #0e1220;
+    --surface2: #131825;
+    --border: #1e2535;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --accent4: #10b981;
+    --accent5: #f43f5e;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --glow: 0 0 40px rgba(0,229,255,0.15);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Bricolage Grotesque',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; }
+  body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events:none; z-index:1000; opacity:0.4; }
+  a { text-decoration:none; color:inherit; }
+
+  .hero { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; position:relative; padding:2rem; overflow:hidden; }
+  .hero-bg { position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(0,229,255,.12) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 80% 80%,rgba(124,58,237,.1) 0%,transparent 50%),radial-gradient(ellipse 50% 40% at 20% 70%,rgba(16,185,129,.08) 0%,transparent 50%); }
+  .grid-lines { position:absolute; inset:0; background-image:linear-gradient(rgba(0,229,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.03) 1px,transparent 1px); background-size:60px 60px; }
+  .hero-badge { font-family:'DM Mono',monospace; font-size:.7rem; letter-spacing:.3em; color:var(--accent); background:rgba(0,229,255,.08); border:1px solid rgba(0,229,255,.2); padding:.5rem 1.2rem; border-radius:100px; margin-bottom:2rem; animation:fadeUp .8s ease both; }
+  .hero h1 { font-family:'Syne',sans-serif; font-size:clamp(3rem,8vw,7rem); font-weight:800; line-height:.95; margin-bottom:1.5rem; animation:fadeUp .8s .1s ease both; }
+  .hero h1 .cyan { color:var(--accent); }
+  .hero h1 .purple { color:#a78bfa; }
+  .hero p { font-size:1.15rem; color:var(--muted); max-width:560px; line-height:1.7; margin-bottom:3rem; animation:fadeUp .8s .2s ease both; }
+  .hero-stats { display:flex; gap:3rem; animation:fadeUp .8s .3s ease both; }
+  .stat { text-align:center; }
+  .stat-num { font-family:'Syne',sans-serif; font-size:2.2rem; font-weight:800; color:var(--accent); }
+  .stat-label { font-family:'DM Mono',monospace; font-size:.65rem; letter-spacing:.15em; color:var(--muted); text-transform:uppercase; margin-top:.2rem; }
+
+  nav { position:sticky; top:0; z-index:100; background:rgba(8,11,20,.85); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:0 2rem; }
+  .nav-inner { max-width:1200px; margin:0 auto; display:flex; align-items:center; overflow-x:auto; scrollbar-width:none; }
+  .nav-inner::-webkit-scrollbar { display:none; }
+  .nav-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.1rem; color:var(--accent); margin-right:2rem; white-space:nowrap; padding:1rem 0; }
+  nav a { font-family:'DM Mono',monospace; font-size:.7rem; letter-spacing:.1em; color:var(--muted); text-decoration:none; padding:1rem 1rem; white-space:nowrap; transition:color .2s; border-bottom:2px solid transparent; }
+  nav a:hover { color:var(--accent); border-bottom-color:var(--accent); }
+
+  .section { max-width:1200px; margin:0 auto; padding:5rem 2rem; }
+  .section-header { display:flex; align-items:baseline; gap:1rem; margin-bottom:3rem; }
+  .section-num { font-family:'DM Mono',monospace; font-size:.7rem; color:var(--muted); letter-spacing:.1em; }
+  .section-title { font-family:'Syne',sans-serif; font-size:clamp(1.6rem,3vw,2.4rem); font-weight:800; }
+  .section-title .hl  { color:var(--accent); }
+  .section-title .hl2 { color:#a78bfa; }
+  .section-title .hl3 { color:var(--accent3); }
+  .section-title .hl4 { color:var(--accent4); }
+  .section-title .hl5 { color:var(--accent5); }
+  .sep { height:1px; background:var(--border); }
+
+  .tag { display:inline-block; font-family:'DM Mono',monospace; font-size:.6rem; letter-spacing:.08em; padding:.2rem .6rem; border-radius:4px; margin-top:.6rem; }
+  .tag-free { background:rgba(16,185,129,.15); color:#10b981; border:1px solid rgba(16,185,129,.2); }
+  .tag-both { background:rgba(124,58,237,.15); color:#a78bfa; border:1px solid rgba(124,58,237,.2); }
+  .tag-cert { background:rgba(0,229,255,.1); color:var(--accent); border:1px solid rgba(0,229,255,.2); }
+
+  .resource-table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  .resource-table th { font-family:'DM Mono',monospace; font-size:.65rem; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); padding:.8rem 1rem; text-align:left; border-bottom:1px solid var(--border); }
+  .resource-table td { padding:.8rem 1rem; border-bottom:1px solid rgba(30,37,53,.5); vertical-align:middle; }
+  .resource-table tr:hover td { background:var(--surface2); }
+  .resource-table a { color:var(--accent); font-family:'DM Mono',monospace; font-size:.8rem; }
+  .resource-table a:hover { text-decoration:underline; }
+  .lang-pill { display:inline-block; padding:.25rem .8rem; border-radius:6px; font-family:'DM Mono',monospace; font-size:.75rem; font-weight:500; }
+
+  .cards-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:16px; overflow:hidden; }
+  .card { background:var(--surface); padding:1.5rem; transition:all .2s; display:block; color:inherit; }
+  .card:hover { background:var(--surface2); box-shadow:inset 0 0 0 1px var(--accent); }
+  .card-icon { font-size:1.5rem; margin-bottom:.8rem; }
+  .card-name { font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; color:var(--text); margin-bottom:.3rem; }
+  .card-desc { font-size:.8rem; color:var(--muted); font-family:'DM Mono',monospace; }
+
+  .cert-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1rem; }
+  .cert-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.4rem; transition:all .25s; position:relative; overflow:hidden; display:block; color:inherit; }
+  .cert-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; }
+  .cert-card.google::before  { background:linear-gradient(90deg,#4285f4,#34a853,#fbbc05,#ea4335); }
+  .cert-card.ibm::before     { background:linear-gradient(90deg,#0f62fe,#0043ce); }
+  .cert-card.microsoft::before { background:linear-gradient(90deg,#00a1f1,#7fba00,#f25022,#ffb900); }
+  .cert-card.meta::before    { background:linear-gradient(90deg,#0668e1,#1877f2); }
+  .cert-card.aws::before     { background:linear-gradient(90deg,#ff9900,#232f3e); }
+  .cert-card.harvard::before { background:linear-gradient(90deg,#a51c30,#8a1727); }
+  .cert-card:hover { transform:translateY(-3px); border-color:rgba(0,229,255,.3); box-shadow:var(--glow); }
+  .cert-provider { font-family:'DM Mono',monospace; font-size:.65rem; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); margin-bottom:.5rem; }
+  .cert-name { font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; color:var(--text); margin-bottom:.8rem; }
+
+  .ai-category { margin-bottom:2.5rem; }
+  .ai-cat-title { font-family:'DM Mono',monospace; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:1rem; display:flex; align-items:center; gap:.6rem; }
+  .ai-cat-title::after { content:''; flex:1; height:1px; background:var(--border); }
+  .ai-tools-row { display:flex; flex-wrap:wrap; gap:.5rem; }
+  .ai-tool-pill { font-size:.82rem; padding:.4rem .9rem; background:var(--surface); border:1px solid var(--border); border-radius:8px; color:var(--text); transition:all .2s; display:inline-block; }
+  .ai-tool-pill:hover { background:var(--surface2); border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
+
+  .yt-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; }
+  .yt-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.2rem; display:flex; align-items:center; gap:1rem; transition:all .2s; display:flex; }
+  .yt-card:hover { border-color:#ff0000; background:var(--surface2); transform:translateY(-2px); }
+  .yt-icon { width:40px; height:40px; background:rgba(255,0,0,.15); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+  .yt-name { font-weight:600; font-size:.9rem; color:var(--text); }
+  .yt-topic { font-family:'DM Mono',monospace; font-size:.65rem; color:var(--muted); margin-top:.2rem; }
+
+  .dsa-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+  .dsa-col { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.4rem; }
+  .dsa-col-title { font-family:'Syne',sans-serif; font-weight:700; font-size:.9rem; margin-bottom:1rem; padding-bottom:.8rem; border-bottom:1px solid var(--border); }
+  .dsa-col.easy .dsa-col-title  { color:#10b981; }
+  .dsa-col.medium .dsa-col-title { color:#f59e0b; }
+  .dsa-col.hard .dsa-col-title  { color:#f43f5e; }
+  .dsa-item { font-size:.82rem; color:var(--muted); padding:.35rem 0; border-bottom:1px solid rgba(30,37,53,.3); display:flex; gap:.5rem; transition:color .2s; }
+  .dsa-item:hover { color:var(--accent); }
+  .dsa-num { font-family:'DM Mono',monospace; font-size:.7rem; color:var(--border); flex-shrink:0; }
+
+  .cyber-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; }
+  .cyber-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.4rem; border-top:2px solid var(--accent5); }
+  .cyber-cat { font-family:'DM Mono',monospace; font-size:.65rem; letter-spacing:.15em; text-transform:uppercase; color:var(--accent5); margin-bottom:.8rem; }
+  .cyber-tool { font-size:.82rem; color:var(--muted); padding:.3rem 0; display:flex; align-items:center; gap:.5rem; transition:color .2s; }
+  .cyber-tool::before { content:'›'; color:var(--accent); font-size:1rem; }
+  .cyber-tool:hover { color:var(--accent); }
+
+  .practice-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1rem; }
+  .practice-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1.2rem; text-align:center; transition:all .2s; display:block; }
+  .practice-card:hover { border-color:var(--accent4); transform:translateY(-3px); box-shadow:0 0 20px rgba(16,185,129,.15); }
+  .practice-icon { font-size:1.8rem; margin-bottom:.6rem; }
+  .practice-name { font-family:'Syne',sans-serif; font-weight:700; font-size:.95rem; color:var(--text); }
+  .practice-url { font-family:'DM Mono',monospace; font-size:.65rem; color:var(--muted); margin-top:.3rem; }
+
+  .app-pill { display:inline-flex; align-items:center; gap:.5rem; background:var(--surface); border:1px solid var(--border); border-radius:100px; padding:.5rem 1rem; font-size:.85rem; transition:all .2s; margin:.25rem; }
+  .app-pill:hover { border-color:var(--accent); color:var(--accent); background:rgba(0,229,255,.05); transform:translateY(-2px); }
+
+  .cheat-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1rem; }
+  .cheat-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1.2rem; transition:all .2s; display:block; }
+  .cheat-card:hover { border-color:var(--accent3); transform:translateY(-3px); }
+  .cheat-icon { font-size:1.5rem; margin-bottom:.5rem; }
+  .cheat-name { font-family:'Syne',sans-serif; font-weight:700; font-size:.9rem; color:var(--text); }
+
+  .tabs { display:flex; border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:2rem; width:fit-content; }
+  .tab-btn { font-family:'DM Mono',monospace; font-size:.72rem; letter-spacing:.1em; padding:.6rem 1.2rem; background:transparent; border:none; color:var(--muted); cursor:pointer; transition:all .2s; }
+  .tab-btn.active { background:var(--accent); color:#000; font-weight:500; }
+  .tab-btn:hover:not(.active) { background:var(--surface2); color:var(--text); }
+  .tab-content { display:none; }
+  .tab-content.active { display:block; }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  .fade-in { opacity:0; transform:translateY(30px); transition:all .6s ease; }
+  .fade-in.visible { opacity:1; transform:translateY(0); }
+
+  @media(max-width:768px) {
+    .dsa-grid { grid-template-columns:1fr; }
+    .hero-stats { gap:1.5rem; }
+    .hero h1 { font-size:2.8rem; }
+  }
+
+  footer { border-top:1px solid var(--border); padding:3rem 2rem; text-align:center; }
+  footer p { font-family:'DM Mono',monospace; font-size:.72rem; color:var(--muted); letter-spacing:.05em; }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-lines"></div>
+  <div style="position:relative;z-index:1;">
+    <div class="hero-badge">// FREE TECH LEARNING VAULT 2026</div>
+    <h1>Dev<span class="cyan">Vault</span><br><span class="purple">Learn</span> Everything.<br>Pay Nothing.</h1>
+    <p>The ultimate curated hub of free programming resources, certifications, AI tools, and learning platforms — every card is clickable and opens the official site.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Resources</div></div>
+      <div class="stat"><div class="stat-num">19</div><div class="stat-label">Free Certs</div></div>
+      <div class="stat"><div class="stat-num">50+</div><div class="stat-label">AI Tools</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Clickable</div></div>
+    </div>
+  </div>
+</section>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">DevVault</div>
+    <a href="#learn-free">Learn Free</a>
+    <a href="#websites">Websites</a>
+    <a href="#youtube">YouTube</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#ai-tools">AI Tools</a>
+    <a href="#coding-practice">Practice</a>
+    <a href="#dsa">DSA</a>
+    <a href="#cybersecurity">CyberSec</a>
+    <a href="#apps">Apps</a>
+  </div>
+</nav>
+
+<!-- 01 LEARN BY TOPIC -->
+<div id="learn-free">
+<section class="section fade-in">
+  <div class="section-header"><span class="section-num">01 —</span><h2 class="section-title">Learn <span class="hl">By Topic</span> For Free</h2></div>
+  <div style="overflow-x:auto;">
+  <table class="resource-table" style="background:var(--surface);border-radius:12px;overflow:hidden;border:1px solid var(--border);">
+    <thead><tr style="background:var(--surface2);"><th>Language / Topic</th><th>Best Free Resource</th><th>URL</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><span class="lang-pill" style="background:rgba(228,77,38,.15);color:#e4543e;">HTML</span></td><td>W3Schools</td><td><a href="https://www.w3schools.com/html/" target="_blank">w3schools.com/html</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(38,77,228,.15);color:#4f9cf9;">CSS</span></td><td>web.dev</td><td><a href="https://web.dev/learn/css" target="_blank">web.dev/learn/css</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(240,219,79,.15);color:#f0db4f;">JavaScript</span></td><td>javascript.info</td><td><a href="https://javascript.info" target="_blank">javascript.info</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(97,219,251,.15);color:#61dbfb;">React</span></td><td>react.dev</td><td><a href="https://react.dev" target="_blank">react.dev</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(66,184,131,.15);color:#42b883;">Vue</span></td><td>learnvue.co</td><td><a href="https://learnvue.co" target="_blank">learnvue.co</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(221,0,49,.15);color:#dd0031;">Angular</span></td><td>angular.dev</td><td><a href="https://angular.dev/tutorials" target="_blank">angular.dev/tutorials</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(53,136,210,.15);color:#3587d2;">Python</span></td><td>learnpython.org</td><td><a href="https://learnpython.org" target="_blank">learnpython.org</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(244,67,54,.15);color:#f44336;">Java</span></td><td>Oracle Docs</td><td><a href="https://docs.oracle.com/javase/tutorial/" target="_blank">docs.oracle.com</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(0,100,255,.15);color:#0064ff;">TypeScript</span></td><td>typescriptlang.org</td><td><a href="https://www.typescriptlang.org/docs/" target="_blank">typescriptlang.org/docs</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(150,150,150,.15);color:#aaa;">C</span></td><td>learn-c.org</td><td><a href="https://learn-c.org" target="_blank">learn-c.org</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(0,89,156,.15);color:#00599c;">C++</span></td><td>learncpp.com</td><td><a href="https://learncpp.com" target="_blank">learncpp.com</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(119,178,85,.15);color:#77b255;">PHP</span></td><td>php.net</td><td><a href="https://php.net" target="_blank">php.net</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(0,172,237,.15);color:#00acee;">Go</span></td><td>learn-golang.org</td><td><a href="https://learn-golang.org" target="_blank">learn-golang.org</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(222,165,132,.15);color:#dea584;">Rust</span></td><td>rust-lang.org</td><td><a href="https://www.rust-lang.org/learn" target="_blank">rust-lang.org/learn</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(0,124,195,.15);color:#007cc3;">C#</span></td><td>Microsoft Learn</td><td><a href="https://dotnet.microsoft.com/learn/csharp" target="_blank">dotnet.microsoft.com</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(240,80,50,.15);color:#f05032;">Git</span></td><td>learngitbranching</td><td><a href="https://learngitbranching.js.org" target="_blank">learngitbranching.js.org</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(15,117,214,.15);color:#0f75d6;">SQL</span></td><td>W3Schools SQL</td><td><a href="https://www.w3schools.com/sql/" target="_blank">w3schools.com/sql</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(0,180,160,.15);color:#00b4a0;">Django</span></td><td>djangoproject.com</td><td><a href="https://www.djangoproject.com/start/" target="_blank">djangoproject.com</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(100,100,100,.15);color:#aaa;">Flask</span></td><td>Pallets Projects</td><td><a href="https://flask.palletsprojects.com/en/latest/tutorial/" target="_blank">palletsprojects.com</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(33,150,243,.15);color:#2196f3;">Docker</span></td><td>docker.com</td><td><a href="https://www.docker.com/get-started/" target="_blank">docker.com/get-started</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(50,108,229,.15);color:#326ce5;">Kubernetes</span></td><td>kubernetes.io</td><td><a href="https://kubernetes.io/docs/tutorials/" target="_blank">kubernetes.io/docs</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(255,153,0,.15);color:#ff9900;">AWS</span></td><td>AWS Skill Builder</td><td><a href="https://skillbuilder.aws" target="_blank">skillbuilder.aws</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(66,133,244,.15);color:#4285f4;">Cloud GCP</span></td><td>Cloud Skills Boost</td><td><a href="https://cloudskillsboost.google" target="_blank">cloudskillsboost.google</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(0,114,239,.15);color:#0072ef;">Cloud Azure</span></td><td>Microsoft Learn</td><td><a href="https://learn.microsoft.com/azure" target="_blank">microsoft.com/learn/azure</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(51,122,183,.15);color:#337ab7;">Linux</span></td><td>linuxjourney.com</td><td><a href="https://linuxjourney.com" target="_blank">linuxjourney.com</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(30,215,96,.15);color:#1ed760;">DevOps</span></td><td>roadmap.sh</td><td><a href="https://roadmap.sh/devops" target="_blank">roadmap.sh/devops</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(244,67,54,.15);color:#f44336;">Cybersecurity</span></td><td>TryHackMe</td><td><a href="https://tryhackme.com" target="_blank">tryhackme.com</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(255,165,0,.15);color:#ffa500;">Blockchain</span></td><td>CryptoZombies</td><td><a href="https://cryptozombies.io" target="_blank">cryptozombies.io</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(100,210,255,.15);color:#64d2ff;">AI / ML</span></td><td>Elements of AI</td><td><a href="https://www.elementsofai.com" target="_blank">elementsofai.com</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(0,229,255,.15);color:#00e5ff;">Next.js</span></td><td>nextjs.org/learn</td><td><a href="https://nextjs.org/learn" target="_blank">nextjs.org/learn</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(200,100,50,.15);color:#c86432;">Design Patterns</span></td><td>Refactoring Guru</td><td><a href="https://refactoring.guru/design-patterns" target="_blank">refactoring.guru</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(78,201,176,.15);color:#4ec9b0;">Swift</span></td><td>swift.org/learn</td><td><a href="https://www.swift.org/learn/" target="_blank">swift.org/learn</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(98,0,238,.15);color:#6200ee;">API</span></td><td>RapidAPI Learn</td><td><a href="https://rapidapi.com/learn" target="_blank">rapidapi.com/learn</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+      <tr><td><span class="lang-pill" style="background:rgba(100,200,100,.15);color:#64c864;">Web3</span></td><td>learnweb3.io</td><td><a href="https://learnweb3.io" target="_blank">learnweb3.io</a></td><td><span class="tag tag-free">FULLY FREE</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+</div>
+<div class="sep"></div>
+
+<!-- 02 WEBSITES -->
+<div id="websites">
+<section class="section fade-in">
+  <div class="section-header"><span class="section-num">02 —</span><h2 class="section-title">Top Learning <span class="hl2">Websites</span></h2></div>
+  <div class="cards-grid">
+    <a class="card" href="https://freecodecamp.org" target="_blank"><div class="card-icon">🎓</div><div class="card-name">FreeCodeCamp</div><div class="card-desc">freecodecamp.org</div><span class="tag tag-free">FULLY FREE</span></a>
+    <a class="card" href="https://geeksforgeeks.org" target="_blank"><div class="card-icon">📚</div><div class="card-name">GeeksForGeeks</div><div class="card-desc">geeksforgeeks.org</div><span class="tag tag-free">FULLY FREE</span></a>
+    <a class="card" href="https://w3schools.com" target="_blank"><div class="card-icon">🌐</div><div class="card-name">W3Schools</div><div class="card-desc">w3schools.com</div><span class="tag tag-free">FULLY FREE</span></a>
+    <a class="card" href="https://khanacademy.org/computing" target="_blank"><div class="card-icon">🔥</div><div class="card-name">Khan Academy</div><div class="card-desc">khanacademy.org</div><span class="tag tag-free">FULLY FREE</span></a>
+    <a class="card" href="https://ocw.mit.edu" target="_blank"><div class="card-icon">🎯</div><div class="card-name">MIT OpenCourseWare</div><div class="card-desc">ocw.mit.edu</div><span class="tag tag-free">FULLY FREE</span></a>
+    <a class="card" href="https://skills.github.com" target="_blank"><div class="card-icon">🐙</div><div class="card-name">GitHub Skills</div><div class="card-desc">skills.github.com</div><span class="tag tag-free">FULLY FREE</span></a>
+    <a class="card" href="https://developer.mozilla.org" target="_blank"><div class="card-icon">🦊</div><div class="card-name">MDN Web Docs</div><div class="card-desc">developer.mozilla.org</div><span class="tag tag-free">FULLY FREE</span></a>
+    <a class="card" href="https://tutorialspoint.com" target="_blank"><div class="card-icon">📝</div><div class="card-name">TutorialsPoint</div><div class="card-desc">tutorialspoint.com</div><span class="tag tag-free">FULLY FREE</span></a>
+    <a class="card" href="https://codecademy.com" target="_blank"><div class="card-icon">🖥️</div><div class="card-name">Codecademy</div><div class="card-desc">codecademy.com</div><span class="tag tag-both">FREE &amp; PAID</span></a>
+    <a class="card" href="https://coursera.org" target="_blank"><div class="card-icon">📖</div><div class="card-name">Coursera</div><div class="card-desc">coursera.org</div><span class="tag tag-both">FREE AUDIT</span></a>
+    <a class="card" href="https://edx.org" target="_blank"><div class="card-icon">🏫</div><div class="card-name">edX</div><div class="card-desc">edx.org</div><span class="tag tag-both">FREE AUDIT</span></a>
+    <a class="card" href="https://udemy.com" target="_blank"><div class="card-icon">🎓</div><div class="card-name">Udemy</div><div class="card-desc">udemy.com</div><span class="tag tag-both">SOME FREE</span></a>
+    <a class="card" href="https://sololearn.com" target="_blank"><div class="card-icon">🌟</div><div class="card-name">SoloLearn</div><div class="card-desc">sololearn.com</div><span class="tag tag-both">FREE &amp; PAID</span></a>
+    <a class="card" href="https://greatlearning.in" target="_blank"><div class="card-icon">🎯</div><div class="card-name">Great Learning</div><div class="card-desc">greatlearning.in</div><span class="tag tag-both">FREE &amp; PAID</span></a>
+    <a class="card" href="https://online.stanford.edu/free-courses" target="_blank"><div class="card-icon">🏛️</div><div class="card-name">Stanford Online</div><div class="card-desc">online.stanford.edu</div><span class="tag tag-both">FREE &amp; PAID</span></a>
+    <a class="card" href="https://youtube.com" target="_blank"><div class="card-icon">▶️</div><div class="card-name">YouTube</div><div class="card-desc">youtube.com</div><span class="tag tag-free">FULLY FREE</span></a>
+    <a class="card" href="https://online.harvard.edu/free-online-courses" target="_blank"><div class="card-icon">🏛️</div><div class="card-name">Harvard Online</div><div class="card-desc">online.harvard.edu</div><span class="tag tag-both">SOME FREE</span></a>
+    <a class="card" href="https://programiz.com" target="_blank"><div class="card-icon">📊</div><div class="card-name">Programiz</div><div class="card-desc">programiz.com</div><span class="tag tag-free">FULLY FREE</span></a>
+    <a class="card" href="https://javatpoint.com" target="_blank"><div class="card-icon">☕</div><div class="card-name">JavaTPoint</div><div class="card-desc">javatpoint.com</div><span class="tag tag-free">FULLY FREE</span></a>
+    <a class="card" href="https://studytonight.com" target="_blank"><div class="card-icon">🌙</div><div class="card-name">StudyTonight</div><div class="card-desc">studytonight.com</div><span class="tag tag-free">FULLY FREE</span></a>
+    <a class="card" href="https://teamtreehouse.com" target="_blank"><div class="card-icon">🔧</div><div class="card-name">Treehouse</div><div class="card-desc">teamtreehouse.com</div><span class="tag tag-both">FREE TRIAL</span></a>
+    <a class="card" href="https://developers.google.com/learn" target="_blank"><div class="card-icon">🎓</div><div class="card-name">Google Developers</div><div class="card-desc">developers.google.com</div><span class="tag tag-free">MOSTLY FREE</span></a>
+    <a class="card" href="https://udacity.com" target="_blank"><div class="card-icon">🚀</div><div class="card-name">Udacity</div><div class="card-desc">udacity.com</div><span class="tag tag-both">LIMITED FREE</span></a>
+    <a class="card" href="https://inprogrammer.com" target="_blank"><div class="card-icon">💡</div><div class="card-name">inprogrammer</div><div class="card-desc">inprogrammer.com</div><span class="tag tag-free">FULLY FREE</span></a>
+  </div>
+</section>
+</div>
+<div class="sep"></div>
+
+<!-- 03 YOUTUBE -->
+<div id="youtube">
+<section class="section fade-in">
+  <div class="section-header"><span class="section-num">03 —</span><h2 class="section-title">Best <span class="hl5">YouTube</span> Channels</h2></div>
+  <div class="tabs" id="ytTabs">
+    <button class="tab-btn active" onclick="switchTab(this,'general')">All Channels</button>
+    <button class="tab-btn" onclick="switchTab(this,'by-topic')">By Topic</button>
+  </div>
+  <div class="tab-content active" id="general">
+    <div class="yt-grid">
+      <a class="yt-card" href="https://youtube.com/@CodeWithHarry" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">Code With Harry</div><div class="yt-topic">Web Dev, Python, DSA</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@freecodecamp" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">FreeCodeCamp</div><div class="yt-topic">All Topics</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@ApnaCollegeOfficial" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">Apna College</div><div class="yt-topic">DSA, Full Stack</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@ApniKaksha" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">Apni Kaksha</div><div class="yt-topic">CS Fundamentals</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@TraversyMedia" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">Traversy Media</div><div class="yt-topic">Web Development</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@Telusko" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">Telusko</div><div class="yt-topic">Java, Python, Blockchain</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@krishnaik06" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">Krish Naik</div><div class="yt-topic">Machine Learning, AI</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@NetworkChuck" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">NetworkChuck</div><div class="yt-topic">Cybersecurity, Linux</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@KunalKushwaha" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">Kunal Kushwaha</div><div class="yt-topic">DevOps, DSA</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@programmingwithmosh" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">Programming with Mosh</div><div class="yt-topic">Full Stack</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@ProgrammingKnowledge" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">Programming Knowledge</div><div class="yt-topic">Linux, Programming</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@YahooBaba" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">Yahoo Baba</div><div class="yt-topic">Hindi Coding</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@coreyms" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">Corey Schafer</div><div class="yt-topic">Python</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@ExcelIsFun" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">ExcellsFun</div><div class="yt-topic">MS Excel</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@SimplilearnOfficial" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">Simplilearn</div><div class="yt-topic">Maths for AI</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@nesoacademy" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">Neso Academy</div><div class="yt-topic">Java, CS Theory</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@davidbombal" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">David Bombal</div><div class="yt-topic">Computer Networks</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@JennyslecturesCSIT" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">Jenny's Lectures CS IT</div><div class="yt-topic">CS IT Fundamentals</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@GateSmashers" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">Gate Smashers</div><div class="yt-topic">GATE CS Prep</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@derekbanas" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">Derek Banas</div><div class="yt-topic">All Languages</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@CleverProgrammer" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">Clever Programmer</div><div class="yt-topic">Full Stack</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@MySirG" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">MySirG.com</div><div class="yt-topic">Hindi Tech</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@BhagwanSinghVishwakarma" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">Bhagwan Singh Vishwakarma</div><div class="yt-topic">Hindi Programming</div></div></a>
+      <a class="yt-card" href="https://youtube.com/@LearnCodeacademy" target="_blank"><div class="yt-icon">▶️</div><div><div class="yt-name">LearnCode.academy</div><div class="yt-topic">JavaScript, Node</div></div></a>
+    </div>
+  </div>
+  <div class="tab-content" id="by-topic">
+    <div style="overflow-x:auto;">
+    <table class="resource-table" style="width:100%;background:var(--surface);border-radius:12px;border:1px solid var(--border);">
+      <thead><tr style="background:var(--surface2);"><th>Topic</th><th>Channel</th><th>Link</th></tr></thead>
+      <tbody>
+        <tr><td><span class="lang-pill" style="background:rgba(244,67,54,.15);color:#f44336;">Java</span></td><td>Neso Academy</td><td><a href="https://youtube.com/@nesoacademy" target="_blank">@nesoacademy</a></td></tr>
+        <tr><td><span class="lang-pill" style="background:rgba(53,136,210,.15);color:#3587d2;">Python</span></td><td>Corey Schafer</td><td><a href="https://youtube.com/@coreyms" target="_blank">@coreyms</a></td></tr>
+        <tr><td><span class="lang-pill" style="background:rgba(15,117,214,.15);color:#0f75d6;">SQL</span></td><td>Joey Blue</td><td><a href="https://youtube.com/@JoeyBlue" target="_blank">@JoeyBlue</a></td></tr>
+        <tr><td><span class="lang-pill" style="background:rgba(33,150,243,.15);color:#2196f3;">MS Excel</span></td><td>ExcellsFun</td><td><a href="https://youtube.com/@ExcelIsFun" target="_blank">@ExcelIsFun</a></td></tr>
+        <tr><td><span class="lang-pill" style="background:rgba(100,210,255,.15);color:#64d2ff;">Maths for AI</span></td><td>Simplilearn</td><td><a href="https://youtube.com/@SimplilearnOfficial" target="_blank">@Simplilearn</a></td></tr>
+        <tr><td><span class="lang-pill" style="background:rgba(255,165,0,.15);color:#ffa500;">Blockchain</span></td><td>Telusko</td><td><a href="https://youtube.com/@Telusko" target="_blank">@Telusko</a></td></tr>
+        <tr><td><span class="lang-pill" style="background:rgba(100,210,100,.15);color:#64c864;">Machine Learning</span></td><td>Krish Naik</td><td><a href="https://youtube.com/@krishnaik06" target="_blank">@krishnaik06</a></td></tr>
+        <tr><td><span class="lang-pill" style="background:rgba(244,67,54,.15);color:#f44336;">Cybersecurity</span></td><td>NetworkChuck</td><td><a href="https://youtube.com/@NetworkChuck" target="_blank">@NetworkChuck</a></td></tr>
+        <tr><td><span class="lang-pill" style="background:rgba(228,77,38,.15);color:#e4543e;">Web Dev</span></td><td>Code With Harry</td><td><a href="https://youtube.com/@CodeWithHarry" target="_blank">@CodeWithHarry</a></td></tr>
+        <tr><td><span class="lang-pill" style="background:rgba(51,122,183,.15);color:#337ab7;">Linux</span></td><td>Programming Knowledge</td><td><a href="https://youtube.com/@ProgrammingKnowledge" target="_blank">@ProgrammingKnowledge</a></td></tr>
+        <tr><td><span class="lang-pill" style="background:rgba(98,0,238,.15);color:#6200ee;">DevOps</span></td><td>Kunal Kushwaha</td><td><a href="https://youtube.com/@KunalKushwaha" target="_blank">@KunalKushwaha</a></td></tr>
+        <tr><td><span class="lang-pill" style="background:rgba(0,114,239,.15);color:#0072ef;">Networks</span></td><td>David Bombal</td><td><a href="https://youtube.com/@davidbombal" target="_blank">@davidbombal</a></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+</div>
+<div class="sep"></div>
+
+<!-- 04 CERTIFICATIONS -->
+<div id="certifications">
+<section class="section fade-in">
+  <div class="section-header"><span class="section-num">04 —</span><h2 class="section-title">Free <span class="hl3">Certifications</span> Worth Having</h2></div>
+  <div class="cert-grid">
+    <a class="cert-card google" href="https://grow.google/certificates/cybersecurity/" target="_blank"><div class="cert-provider">Google</div><div class="cert-name">Google Cybersecurity</div><span class="tag tag-cert">FREE CERT</span></a>
+    <a class="cert-card google" href="https://grow.google/certificates/it-support/" target="_blank"><div class="cert-provider">Google</div><div class="cert-name">Google IT Support</div><span class="tag tag-cert">FREE CERT</span></a>
+    <a class="cert-card google" href="https://grow.google/certificates/data-analytics/" target="_blank"><div class="cert-provider">Google</div><div class="cert-name">Google Data Analytics</div><span class="tag tag-cert">FREE CERT</span></a>
+    <a class="cert-card google" href="https://cloud.google.com/learn/certification/cloud-digital-leader" target="_blank"><div class="cert-provider">Google Cloud</div><div class="cert-name">Cloud Digital Leader</div><span class="tag tag-cert">FREE CERT</span></a>
+    <a class="cert-card google" href="https://grow.google/certificates/ai-essentials/" target="_blank"><div class="cert-provider">Google</div><div class="cert-name">Google AI Essentials</div><span class="tag tag-cert">FREE CERT</span></a>
+    <a class="cert-card google" href="https://grow.google/certificates/project-management/" target="_blank"><div class="cert-provider">Google</div><div class="cert-name">Google Project Management</div><span class="tag tag-cert">FREE CERT</span></a>
+    <a class="cert-card ibm" href="https://www.coursera.org/professional-certificates/ibm-cybersecurity-analyst" target="_blank"><div class="cert-provider">IBM</div><div class="cert-name">IBM Cybersecurity Analyst</div><span class="tag tag-cert">FREE CERT</span></a>
+    <a class="cert-card ibm" href="https://www.coursera.org/professional-certificates/ibm-data-science" target="_blank"><div class="cert-provider">IBM</div><div class="cert-name">IBM Data Science</div><span class="tag tag-cert">FREE CERT</span></a>
+    <a class="cert-card ibm" href="https://www.coursera.org/professional-certificates/ai-engineer" target="_blank"><div class="cert-provider">IBM</div><div class="cert-name">IBM AI Engineering</div><span class="tag tag-cert">FREE CERT</span></a>
+    <a class="cert-card ibm" href="https://training.linuxfoundation.org/training/introduction-to-kubernetes/" target="_blank"><div class="cert-provider">IBM / Linux Foundation</div><div class="cert-name">Kubernetes Basics</div><span class="tag tag-cert">FREE CERT</span></a>
+    <a class="cert-card microsoft" href="https://learn.microsoft.com/certifications/azure-fundamentals/" target="_blank"><div class="cert-provider">Microsoft</div><div class="cert-name">Azure Fundamentals (AZ-900)</div><span class="tag tag-cert">FREE CERT</span></a>
+    <a class="cert-card microsoft" href="https://learn.microsoft.com/credentials/certifications/ai-business-professional/" target="_blank"><div class="cert-provider">Microsoft</div><div class="cert-name">AI Business Professional</div><span class="tag tag-cert">FREE CERT</span></a>
+    <a class="cert-card microsoft" href="https://learn.microsoft.com/credentials/certifications/ai-transformation-leader/" target="_blank"><div class="cert-provider">Microsoft</div><div class="cert-name">AI Transformation Leader</div><span class="tag tag-cert">FREE CERT</span></a>
+    <a class="cert-card microsoft" href="https://learn.microsoft.com/credentials/certifications/copilot-and-agent-admin-fundamentals/" target="_blank"><div class="cert-provider">Microsoft</div><div class="cert-name">Copilot &amp; Agent Admin Fundamentals</div><span class="tag tag-cert">FREE CERT</span></a>
+    <a class="cert-card microsoft" href="https://learn.microsoft.com/credentials/certifications/power-platform-solution-architect-expert/" target="_blank"><div class="cert-provider">Microsoft</div><div class="cert-name">Power Platform Agentic AI Architect</div><span class="tag tag-cert">EXPERT LEVEL</span></a>
+    <a class="cert-card meta" href="https://www.coursera.org/professional-certificates/meta-front-end-developer" target="_blank"><div class="cert-provider">Meta</div><div class="cert-name">Meta Front-End Developer</div><span class="tag tag-cert">FREE CERT</span></a>
+    <a class="cert-card meta" href="https://www.coursera.org/professional-certificates/meta-back-end-developer" target="_blank"><div class="cert-provider">Meta</div><div class="cert-name">Meta Back-End Developer</div><span class="tag tag-cert">FREE CERT</span></a>
+    <a class="cert-card aws" href="https://aws.amazon.com/certification/certified-cloud-practitioner/" target="_blank"><div class="cert-provider">Amazon Web Services</div><div class="cert-name">AWS Cloud Practitioner</div><span class="tag tag-cert">FREE CERT</span></a>
+    <a class="cert-card harvard" href="https://cs50.harvard.edu/x/" target="_blank"><div class="cert-provider">Harvard / edX</div><div class="cert-name">Harvard CS50</div><span class="tag tag-cert">FREE CERT</span></a>
+  </div>
+</section>
+</div>
+<div class="sep"></div>
+
+<!-- 05 AI TOOLS -->
+<div id="ai-tools">
+<section class="section fade-in">
+  <div class="section-header"><span class="section-num">05 —</span><h2 class="section-title"><span class="hl">AI Tools</span> You Need in 2026</h2></div>
+  <div class="ai-category"><div class="ai-cat-title">🔬 Research</div><div class="ai-tools-row">
+    <a class="ai-tool-pill" href="https://chatgpt.com" target="_blank">ChatGPT</a>
+    <a class="ai-tool-pill" href="https://claude.ai" target="_blank">Claude AI</a>
+    <a class="ai-tool-pill" href="https://bing.com/chat" target="_blank">Bing Chat</a>
+    <a class="ai-tool-pill" href="https://clearscope.io" target="_blank">Clearscope</a>
+    <a class="ai-tool-pill" href="https://marketmuse.com" target="_blank">MarketMuse</a>
+    <a class="ai-tool-pill" href="https://perplexity.ai" target="_blank">Perplexity</a>
+  </div></div>
+  <div class="ai-category"><div class="ai-cat-title">🖼️ Image Generation</div><div class="ai-tools-row">
+    <a class="ai-tool-pill" href="https://segmind.com" target="_blank">Segmind</a>
+    <a class="ai-tool-pill" href="https://zapier.com" target="_blank">Zapier</a>
+    <a class="ai-tool-pill" href="https://tryleap.ai" target="_blank">Leap</a>
+    <a class="ai-tool-pill" href="https://clarifai.com" target="_blank">Clarif AI</a>
+    <a class="ai-tool-pill" href="https://gencraft.com" target="_blank">GenCraft</a>
+    <a class="ai-tool-pill" href="https://midjourney.com" target="_blank">Midjourney</a>
+    <a class="ai-tool-pill" href="https://canva.com" target="_blank">Canva</a>
+    <a class="ai-tool-pill" href="https://firefly.adobe.com" target="_blank">Adobe Firefly</a>
+  </div></div>
+  <div class="ai-category"><div class="ai-cat-title">✍️ Copywriting</div><div class="ai-tools-row">
+    <a class="ai-tool-pill" href="https://wordtune.com" target="_blank">Wordtune</a>
+    <a class="ai-tool-pill" href="https://writesonic.com" target="_blank">Writesonic</a>
+    <a class="ai-tool-pill" href="https://copy.ai" target="_blank">Copy AI</a>
+    <a class="ai-tool-pill" href="https://crayon.co" target="_blank">Crayon</a>
+    <a class="ai-tool-pill" href="https://rytr.me" target="_blank">Rytr</a>
+    <a class="ai-tool-pill" href="https://surferseo.com" target="_blank">SurferSEO</a>
+    <a class="ai-tool-pill" href="https://jasper.ai" target="_blank">Jasper</a>
+    <a class="ai-tool-pill" href="https://notion.so/product/ai" target="_blank">Notion AI</a>
+  </div></div>
+  <div class="ai-category"><div class="ai-cat-title">🔍 SEO</div><div class="ai-tools-row">
+    <a class="ai-tool-pill" href="https://blogseo.ai" target="_blank">BlogSEO</a>
+    <a class="ai-tool-pill" href="https://seona.usestyle.ai" target="_blank">Seona AI</a>
+    <a class="ai-tool-pill" href="https://serpstat.com" target="_blank">Serpstat</a>
+    <a class="ai-tool-pill" href="https://vidiq.com" target="_blank">VidIQ</a>
+    <a class="ai-tool-pill" href="https://wordlift.io" target="_blank">WordLift</a>
+    <a class="ai-tool-pill" href="https://alliai.com" target="_blank">Alli AI</a>
+  </div></div>
+  <div class="ai-category"><div class="ai-cat-title">🤖 Chatbots</div><div class="ai-tools-row">
+    <a class="ai-tool-pill" href="https://chatbot.com" target="_blank">Chatbot</a>
+    <a class="ai-tool-pill" href="https://chatfuel.com" target="_blank">ChatFuel</a>
+    <a class="ai-tool-pill" href="https://auphonic.com" target="_blank">Au'honic</a>
+    <a class="ai-tool-pill" href="https://lovo.ai" target="_blank">Lovo AI</a>
+    <a class="ai-tool-pill" href="https://lyrebird.ai" target="_blank">Lyrebird</a>
+    <a class="ai-tool-pill" href="https://play.ht" target="_blank">Sonic / Play.ht</a>
+  </div></div>
+  <div class="ai-category"><div class="ai-cat-title">🎤 Audio</div><div class="ai-tools-row">
+    <a class="ai-tool-pill" href="https://descript.com" target="_blank">Descript</a>
+    <a class="ai-tool-pill" href="https://elevenlabs.io" target="_blank">ElevenLabs</a>
+    <a class="ai-tool-pill" href="https://auphonic.com" target="_blank">Auphonic</a>
+    <a class="ai-tool-pill" href="https://lovo.ai" target="_blank">Lovo AI</a>
+    <a class="ai-tool-pill" href="https://otter.ai" target="_blank">Otter.ai</a>
+  </div></div>
+  <div class="ai-category"><div class="ai-cat-title">📊 Presentations</div><div class="ai-tools-row">
+    <a class="ai-tool-pill" href="https://decktopus.com" target="_blank">Decktopus</a>
+    <a class="ai-tool-pill" href="https://vidwud.com" target="_blank">Vidwud</a>
+    <a class="ai-tool-pill" href="https://designs.ai" target="_blank">Designs AI</a>
+    <a class="ai-tool-pill" href="https://gamma.app" target="_blank">Gamma</a>
+    <a class="ai-tool-pill" href="https://lumen5.com" target="_blank">Lumen5</a>
+    <a class="ai-tool-pill" href="https://slidesai.io" target="_blank">Slides AI</a>
+    <a class="ai-tool-pill" href="https://plus.ai" target="_blank">Plus AI</a>
+    <a class="ai-tool-pill" href="https://beautiful.ai" target="_blank">Beautiful.ai</a>
+  </div></div>
+  <div class="ai-category"><div class="ai-cat-title">🎨 Logo &amp; Design</div><div class="ai-tools-row">
+    <a class="ai-tool-pill" href="https://logaster.com" target="_blank">Logaster</a>
+    <a class="ai-tool-pill" href="https://brandmark.io" target="_blank">Brandmark</a>
+    <a class="ai-tool-pill" href="https://logoai.com" target="_blank">Logo AI</a>
+  </div></div>
+  <div class="ai-category"><div class="ai-cat-title">📣 Marketing</div><div class="ai-tools-row">
+    <a class="ai-tool-pill" href="https://sendbird.com" target="_blank">Sendbird</a>
+    <a class="ai-tool-pill" href="https://simplified.com" target="_blank">Simplified</a>
+    <a class="ai-tool-pill" href="https://trypencil.com" target="_blank">Trypencil</a>
+    <a class="ai-tool-pill" href="https://adcopy.ai" target="_blank">Adcopy</a>
+  </div></div>
+  <div class="ai-category"><div class="ai-cat-title">⚙️ Automation</div><div class="ai-tools-row">
+    <a class="ai-tool-pill" href="https://zapier.com" target="_blank">Zapier</a>
+    <a class="ai-tool-pill" href="https://make.com" target="_blank">Make</a>
+    <a class="ai-tool-pill" href="https://n8n.io" target="_blank">n8n</a>
+  </div></div>
+  <div class="ai-category"><div class="ai-cat-title">💻 Coding</div><div class="ai-tools-row">
+    <a class="ai-tool-pill" href="https://cursor.sh" target="_blank">Cursor</a>
+    <a class="ai-tool-pill" href="https://github.com/features/copilot" target="_blank">GitHub Copilot</a>
+    <a class="ai-tool-pill" href="https://claude.ai/code" target="_blank">Claude Code</a>
+  </div></div>
+  <div class="ai-category"><div class="ai-cat-title">🎬 Video</div><div class="ai-tools-row">
+    <a class="ai-tool-pill" href="https://runwayml.com" target="_blank">Runway</a>
+    <a class="ai-tool-pill" href="https://synthesia.io" target="_blank">Synthesia</a>
+    <a class="ai-tool-pill" href="https://heygen.com" target="_blank">HeyGen</a>
+  </div></div>
+  <div class="ai-category"><div class="ai-cat-title">🌐 Website Builders</div><div class="ai-tools-row">
+    <a class="ai-tool-pill" href="https://framer.com" target="_blank">Framer</a>
+    <a class="ai-tool-pill" href="https://10web.io" target="_blank">10Web</a>
+    <a class="ai-tool-pill" href="https://wix.com/studio" target="_blank">Wix Studio</a>
+  </div></div>
+  <div class="ai-category"><div class="ai-cat-title">🤖 AI Agents</div><div class="ai-tools-row">
+    <a class="ai-tool-pill" href="https://crewai.com" target="_blank">CrewAI</a>
+    <a class="ai-tool-pill" href="https://langchain.com" target="_blank">LangChain</a>
+    <a class="ai-tool-pill" href="https://www.salesforce.com/agentforce/" target="_blank">Agentforce</a>
+  </div></div>
+  <div class="ai-category"><div class="ai-cat-title">📈 Productivity</div><div class="ai-tools-row">
+    <a class="ai-tool-pill" href="https://otter.ai" target="_blank">Otter.ai</a>
+    <a class="ai-tool-pill" href="https://notion.so/product/ai" target="_blank">Notion AI</a>
+    <a class="ai-tool-pill" href="https://perplexity.ai" target="_blank">Perplexity</a>
+  </div></div>
+</section>
+</div>
+<div class="sep"></div>
+
+<!-- 06 CODING PRACTICE -->
+<div id="coding-practice">
+<section class="section fade-in">
+  <div class="section-header"><span class="section-num">06 —</span><h2 class="section-title">Coding <span class="hl4">Practice</span> Platforms</h2></div>
+  <div class="practice-grid">
+    <a class="practice-card" href="https://leetcode.com" target="_blank"><div class="practice-icon">⚔️</div><div class="practice-name">LeetCode</div><div class="practice-url">leetcode.com</div></a>
+    <a class="practice-card" href="https://hackerrank.com" target="_blank"><div class="practice-icon">🍳</div><div class="practice-name">HackerRank</div><div class="practice-url">hackerrank.com</div></a>
+    <a class="practice-card" href="https://codechef.com" target="_blank"><div class="practice-icon">👨‍🍳</div><div class="practice-name">CodeChef</div><div class="practice-url">codechef.com</div></a>
+    <a class="practice-card" href="https://hackerearth.com" target="_blank"><div class="practice-icon">🌍</div><div class="practice-name">HackerEarth</div><div class="practice-url">hackerearth.com</div></a>
+    <a class="practice-card" href="https://topcoder.com" target="_blank"><div class="practice-icon">🏆</div><div class="practice-name">TopCoder</div><div class="practice-url">topcoder.com</div></a>
+    <a class="practice-card" href="https://coderbyte.com" target="_blank"><div class="practice-icon">💪</div><div class="practice-name">CoderByte</div><div class="practice-url">coderbyte.com</div></a>
+    <a class="practice-card" href="https://exercism.org" target="_blank"><div class="practice-icon">🏃</div><div class="practice-name">Exercism</div><div class="practice-url">exercism.org</div></a>
+    <a class="practice-card" href="https://frontendmentor.io" target="_blank"><div class="practice-icon">🖌️</div><div class="practice-name">Frontend Mentor</div><div class="practice-url">frontendmentor.io</div></a>
+    <a class="practice-card" href="https://codepen.io" target="_blank"><div class="practice-icon">✏️</div><div class="practice-name">CodePen</div><div class="practice-url">codepen.io</div></a>
+    <a class="practice-card" href="https://freefrontend.com" target="_blank"><div class="practice-icon">🌐</div><div class="practice-name">Free Frontend</div><div class="practice-url">freefrontend.com</div></a>
+  </div>
+  <div style="margin-top:2.5rem;">
+    <div class="ai-cat-title" style="margin-bottom:1rem;">📖 MCQ Practice Websites</div>
+    <div>
+      <a class="app-pill" href="https://geeksforgeeks.org" target="_blank">📚 geeksforgeeks.org</a>
+      <a class="app-pill" href="https://examveda.com" target="_blank">📝 examveda.com</a>
+      <a class="app-pill" href="https://cppbuzz.com" target="_blank">💻 cppbuzz.com</a>
+      <a class="app-pill" href="https://sanfoundry.com" target="_blank">🔧 sanfoundry.com</a>
+      <a class="app-pill" href="https://indiabix.com" target="_blank">📊 indiabix.com</a>
+      <a class="app-pill" href="https://avatto.com" target="_blank">✅ avatto.com</a>
+    </div>
+  </div>
+</section>
+</div>
+<div class="sep"></div>
+
+<!-- 07 DSA -->
+<div id="dsa">
+<section class="section fade-in">
+  <div class="section-header"><span class="section-num">07 —</span><h2 class="section-title">Top 30 Microsoft <span class="hl2">DSA</span> Interview Questions</h2></div>
+  <div class="dsa-grid">
+    <div class="dsa-col easy">
+      <div class="dsa-col-title">🟢 Easy Level (Warm-up)</div>
+      <a class="dsa-item" href="https://leetcode.com/problems/reverse-string/" target="_blank"><span class="dsa-num">01.</span>Reverse a string</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/valid-palindrome/" target="_blank"><span class="dsa-num">02.</span>Check palindrome</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/find-the-duplicate-number/" target="_blank"><span class="dsa-num">03.</span>Find duplicate numbers</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/merge-k-sorted-lists/" target="_blank"><span class="dsa-num">04.</span>Merge k sorted arrays</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/intersection-of-two-linked-lists/" target="_blank"><span class="dsa-num">05.</span>Detect linked list intersection</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/missing-number/" target="_blank"><span class="dsa-num">06.</span>Find missing number</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/valid-parentheses/" target="_blank"><span class="dsa-num">07.</span>Valid parentheses problem</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/binary-tree-level-order-traversal-ii/" target="_blank"><span class="dsa-num">08.</span>Reverse level-order traversal</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/palindrome-linked-list/" target="_blank"><span class="dsa-num">09.</span>Validate linked list palindrome</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/implement-stack-using-queues/" target="_blank"><span class="dsa-num">10.</span>Implement basic stack &amp; queue</a>
+    </div>
+    <div class="dsa-col medium">
+      <div class="dsa-col-title">🟡 Medium Level (Most Asked)</div>
+      <a class="dsa-item" href="https://leetcode.com/problems/kth-largest-element-in-an-array/" target="_blank"><span class="dsa-num">11.</span>Kth-largest element</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/merge-intervals/" target="_blank"><span class="dsa-num">12.</span>Merge overlapping intervals</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/subsets/" target="_blank"><span class="dsa-num">13.</span>Find all subsets (power set)</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/course-schedule/" target="_blank"><span class="dsa-num">14.</span>Course schedule problem</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/serialize-and-deserialize-binary-tree/" target="_blank"><span class="dsa-num">15.</span>Serialize &amp; deserialize binary tree</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/longest-palindromic-substring/" target="_blank"><span class="dsa-num">16.</span>Longest palindromic substring</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/rotate-image/" target="_blank"><span class="dsa-num">17.</span>Rotate a 2D matrix</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/kth-smallest-element-in-a-bst/" target="_blank"><span class="dsa-num">18.</span>Find kth smallest/largest in BST</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/insert-delete-getrandom-o1/" target="_blank"><span class="dsa-num">19.</span>Randomized set operations</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/diameter-of-binary-tree/" target="_blank"><span class="dsa-num">20.</span>Diameter of binary tree</a>
+    </div>
+    <div class="dsa-col hard">
+      <div class="dsa-col-title">🔴 Hard Level (Level 63+)</div>
+      <a class="dsa-item" href="https://leetcode.com/problems/longest-increasing-path-in-a-matrix/" target="_blank"><span class="dsa-num">21.</span>Longest path in directed graph</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/find-median-from-data-stream/" target="_blank"><span class="dsa-num">22.</span>Median of a data stream</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/design-in-memory-file-system/" target="_blank"><span class="dsa-num">23.</span>Design a file system</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/" target="_blank"><span class="dsa-num">24.</span>Minimum insertions for palindrome</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/lru-cache/" target="_blank"><span class="dsa-num">25.</span>LRU cache implementation</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/largest-rectangle-in-histogram/" target="_blank"><span class="dsa-num">26.</span>Largest rectangle in histogram</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/minimum-window-substring/" target="_blank"><span class="dsa-num">27.</span>Smallest window with all chars</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/basic-calculator/" target="_blank"><span class="dsa-num">28.</span>Evaluate arithmetic expression</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/max-stack/" target="_blank"><span class="dsa-num">29.</span>Implement min-max stack</a>
+      <a class="dsa-item" href="https://leetcode.com/problems/sliding-window-maximum/" target="_blank"><span class="dsa-num">30.</span>Sliding window maximum</a>
+    </div>
+  </div>
+  <div style="margin-top:1.5rem;padding:1rem 1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;font-family:'DM Mono',monospace;font-size:.78rem;color:var(--muted);">
+    💡 <span style="color:var(--accent3);">Interview Tip:</span> Each question above links directly to its LeetCode problem. Practice on <a href="https://leetcode.com" target="_blank" style="color:var(--accent);">LeetCode</a> · <a href="https://geeksforgeeks.org" target="_blank" style="color:var(--accent);">GeeksForGeeks</a>
+  </div>
+</section>
+</div>
+<div class="sep"></div>
+
+<!-- 08 CYBERSECURITY -->
+<div id="cybersecurity">
+<section class="section fade-in">
+  <div class="section-header"><span class="section-num">08 —</span><h2 class="section-title">Cybersecurity <span class="hl5">Tools</span> for Education</h2></div>
+  <div class="cyber-grid">
+    <div class="cyber-card">
+      <div class="cyber-cat">Information Gathering</div>
+      <a class="cyber-tool" href="https://github.com/lanmaster53/recon-ng" target="_blank">Recon-ng</a>
+      <a class="cyber-tool" href="https://github.com/laramies/theHarvester" target="_blank">theHarvester</a>
+      <a class="cyber-tool" href="https://nmap.org" target="_blank">Nmap</a>
+      <a class="cyber-tool" href="https://maltego.com" target="_blank">Maltego</a>
+      <a class="cyber-tool" href="https://spiderfoot.net" target="_blank">Spiderfoot</a>
+      <a class="cyber-tool" href="https://shodan.io" target="_blank">Shodan</a>
+      <a class="cyber-tool" href="https://github.com/owasp-amass/amass" target="_blank">Amass</a>
+      <a class="cyber-tool" href="https://github.com/darkoperator/dnsrecon" target="_blank">DNSRecon</a>
+    </div>
+    <div class="cyber-card">
+      <div class="cyber-cat">Vulnerability Scanning</div>
+      <a class="cyber-tool" href="https://openvas.org" target="_blank">OpenVAS</a>
+      <a class="cyber-tool" href="https://tenable.com/products/nessus" target="_blank">Nessus</a>
+      <a class="cyber-tool" href="https://cirt.net/Nikto2" target="_blank">Nikto</a>
+      <a class="cyber-tool" href="https://wapiti-scanner.github.io" target="_blank">Wapiti</a>
+      <a class="cyber-tool" href="https://greenbone.net" target="_blank">Greenbone</a>
+    </div>
+    <div class="cyber-card">
+      <div class="cyber-cat">Web Application Testing</div>
+      <a class="cyber-tool" href="https://portswigger.net/burp" target="_blank">Burp Suite</a>
+      <a class="cyber-tool" href="https://owasp.org/www-project-zap/" target="_blank">OWASP ZAP</a>
+      <a class="cyber-tool" href="https://skipfish.googlecode.com" target="_blank">Skipfish</a>
+      <a class="cyber-tool" href="https://w3af.org" target="_blank">W3af</a>
+      <a class="cyber-tool" href="https://cirt.net/Nikto2" target="_blank">Nikto</a>
+      <a class="cyber-tool" href="https://github.com/xmendez/wfuzz" target="_blank">Arachni</a>
+    </div>
+    <div class="cyber-card">
+      <div class="cyber-cat">Network &amp; System Testing</div>
+      <a class="cyber-tool" href="https://wireshark.org" target="_blank">Wireshark</a>
+      <a class="cyber-tool" href="https://aircrack-ng.org" target="_blank">Aircrack-ng</a>
+      <a class="cyber-tool" href="https://ettercap-project.org" target="_blank">Ettercap</a>
+      <a class="cyber-tool" href="https://metasploit.com" target="_blank">Metasploit</a>
+      <a class="cyber-tool" href="https://github.com/byt3bl33d3r/CrackMapExec" target="_blank">CrackMapExec</a>
+      <a class="cyber-tool" href="https://github.com/vanhauser-thc/thc-hydra" target="_blank">Hydra</a>
+    </div>
+    <div class="cyber-card">
+      <div class="cyber-cat">Post-Testing Analysis</div>
+      <a class="cyber-tool" href="https://bloodhound.readthedocs.io" target="_blank">BloodHound</a>
+      <a class="cyber-tool" href="https://github.com/gentilkiwi/mimikatz" target="_blank">Mimikatz</a>
+      <a class="cyber-tool" href="https://ossec.net" target="_blank">OSSEC</a>
+      <a class="cyber-tool" href="https://volatilityfoundation.org" target="_blank">Volatility</a>
+      <a class="cyber-tool" href="https://openwall.com/john/" target="_blank">John the Ripper</a>
+      <a class="cyber-tool" href="https://radare.org" target="_blank">Radare2</a>
+      <a class="cyber-tool" href="https://github.com/iBotPeaches/Apktool" target="_blank">Apktool</a>
+      <a class="cyber-tool" href="https://gchq.github.io/CyberChef/" target="_blank">CyberChef</a>
+    </div>
+    <div class="cyber-card" style="border-top-color:var(--accent4);">
+      <div class="cyber-cat" style="color:var(--accent4);">Learn Cybersecurity Free</div>
+      <a class="cyber-tool" href="https://tryhackme.com" target="_blank">TryHackMe</a>
+      <a class="cyber-tool" href="https://hackthebox.com" target="_blank">HackTheBox</a>
+      <a class="cyber-tool" href="https://overthewire.org/wargames/" target="_blank">OverTheWire</a>
+      <a class="cyber-tool" href="https://picoctf.org" target="_blank">PicoCTF</a>
+      <a class="cyber-tool" href="https://cyberdefenders.org" target="_blank">CyberDefenders</a>
+    </div>
+  </div>
+</section>
+</div>
+<div class="sep"></div>
+
+<!-- 09 APPS & CHEAT SHEETS -->
+<div id="apps">
+<section class="section fade-in">
+  <div class="section-header"><span class="section-num">09 —</span><h2 class="section-title">Mobile <span class="hl3">Apps</span> &amp; Cheat Sheets</h2></div>
+  <div style="margin-bottom:2.5rem;">
+    <div class="ai-cat-title">📱 Best Mobile Apps to Learn Coding</div>
+    <div>
+      <a class="app-pill" href="https://sololearn.com" target="_blank">📚 SoloLearn</a>
+      <a class="app-pill" href="https://programminghub.io" target="_blank">🧩 ProgrammingHub</a>
+      <a class="app-pill" href="https://learn.google.com/grasshopper" target="_blank">🌿 Grasshopper (Google)</a>
+      <a class="app-pill" href="https://mimo.org" target="_blank">🎯 Mimo</a>
+      <a class="app-pill" href="https://w3schools.com/spaces/" target="_blank">🌐 W3Schools App</a>
+    </div>
+  </div>
+  <div>
+    <div class="ai-cat-title">📋 Cheat Sheets &amp; Quick Reference</div>
+    <div class="cheat-grid">
+      <a class="cheat-card" href="https://overapi.com" target="_blank"><div class="cheat-icon">🔌</div><div class="cheat-name">Over API</div><div style="font-family:'DM Mono',monospace;font-size:.65rem;color:var(--muted);margin-top:.3rem;">overapi.com</div></a>
+      <a class="cheat-card" href="https://caniuse.com" target="_blank"><div class="cheat-icon">🌐</div><div class="cheat-name">Can I Use</div><div style="font-family:'DM Mono',monospace;font-size:.65rem;color:var(--muted);margin-top:.3rem;">caniuse.com</div></a>
+      <a class="cheat-card" href="https://html5doctor.com/element-index/" target="_blank"><div class="cheat-icon">📄</div><div class="cheat-name">HTML5 Element Index</div><div style="font-family:'DM Mono',monospace;font-size:.65rem;color:var(--muted);margin-top:.3rem;">html5doctor.com</div></a>
+      <a class="cheat-card" href="https://grid.malven.co" target="_blank"><div class="cheat-icon">🎨</div><div class="cheat-name">CSS Grid Cheat Sheet</div><div style="font-family:'DM Mono',monospace;font-size:.65rem;color:var(--muted);margin-top:.3rem;">grid.malven.co</div></a>
+      <a class="cheat-card" href="https://cheatsheets.zip" target="_blank"><div class="cheat-icon">⚡</div><div class="cheat-name">Awesome Cheat Sheets</div><div style="font-family:'DM Mono',monospace;font-size:.65rem;color:var(--muted);margin-top:.3rem;">cheatsheets.zip</div></a>
+      <a class="cheat-card" href="https://cssdeck.com" target="_blank"><div class="cheat-icon">🖊️</div><div class="cheat-name">CSS Deck</div><div style="font-family:'DM Mono',monospace;font-size:.65rem;color:var(--muted);margin-top:.3rem;">cssdeck.com</div></a>
+      <a class="cheat-card" href="https://codemyui.com" target="_blank"><div class="cheat-icon">🛠️</div><div class="cheat-name">Code My UI</div><div style="font-family:'DM Mono',monospace;font-size:.65rem;color:var(--muted);margin-top:.3rem;">codemyui.com</div></a>
+      <a class="cheat-card" href="https://devhints.io" target="_blank"><div class="cheat-icon">🔧</div><div class="cheat-name">DevHints</div><div style="font-family:'DM Mono',monospace;font-size:.65rem;color:var(--muted);margin-top:.3rem;">devhints.io</div></a>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--accent);margin-bottom:1rem;">DevVault</div>
+  <p>Every card, pill, tool, and DSA question is clickable — links open the official site in a new tab</p>
+  <p style="margin-top:.5rem;">Built for learners in India and everywhere · 2026 Edition</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  function switchTab(btn, tabId) {
+    const section = btn.closest('section');
+    section.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    section.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+  }
+</script>
+</body>
+</html>
